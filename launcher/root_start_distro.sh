@@ -6,6 +6,7 @@ set -e
 # CONFIGURATION
 # ============================================================
 
+ROOTFSNAME="rootfs-name"
 ROOTFSPATH="rootfs-path"
 
 SU="superuser-path"
@@ -124,8 +125,8 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # ============================================================
 
 echo
-echo "[OK] Debian Trixie mounts ready"
-echo "[INFO] Entering Debian Trixie..."
+echo "[OK] $ROOTFSNAME mounts ready"
+echo "[INFO] Entering $ROOTFSNAME..."
 echo
 
 exec "$BB" chroot "$ROOTFSPATH" /bin/bash -l
