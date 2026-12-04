@@ -27,7 +27,7 @@ BB="busybox-path"
 }
 
 [ -x "$ROOTFSPATH/bin/bash" ] || {
-    echo "[ERROR] Debian rootfs not found: $ROOTFSPATH"
+    echo "[ERROR] $ROOTFSNAME rootfs not found: $ROOTFSPATH"
     exit 1
 }
 
@@ -74,7 +74,7 @@ mount_checked() {
 # MOUNT SETUP
 # ============================================================
 
-echo "[INFO] Preparing Debian Trixie..."
+echo "[INFO] Preparing $ROOTFSNAME..."
 
 mkdir -p \
     "$ROOTFSPATH/dev" \
@@ -125,8 +125,8 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # ============================================================
 
 echo
-echo "[OK] "$ROOTFSNAME" mounts ready"
-echo "[INFO] Entering "$ROOTFSNAME"..."
+echo "[OK] $ROOTFSNAME mounts ready"
+echo "[INFO] Entering $ROOTFSNAME..."
 echo
 
 exec "$BB" chroot "$ROOTFSPATH" /bin/bash -l
