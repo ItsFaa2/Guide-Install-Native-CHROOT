@@ -20,7 +20,7 @@ BB="/data/data/com.termux/files/usr/bin/busybox"
 }
 
 [ -x "$ROOTFSPATH/bin/bash" ] || {
-    echo "[ERROR] Debian rootfs not found: $ROOTFSPATH"
+    echo "[ERROR] $ROOTFSNAME rootfs not found: $ROOTFSPATH"
     exit 1
 }
 
@@ -31,7 +31,7 @@ BB="/data/data/com.termux/files/usr/bin/busybox"
 if [ "$(id -u)" -ne 0 ]; then
     echo "[ERROR] Root privileges required."
     echo "[INFO] Run: tsu"
-    echo "[INFO] Then: ./start_debian.sh"
+    echo "[INFO] Then: ./start_distro.sh"
     exit 1
 fi
 
@@ -69,7 +69,7 @@ mount_checked() {
 # MOUNT SETUP
 # ============================================================
 
-echo "[INFO] Preparing Debian Trixie..."
+echo "[INFO] Preparing $ROOTFSNAME..."
 
 mkdir -p \
     "$ROOTFSPATH/dev" \
@@ -120,8 +120,8 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # ============================================================
 
 echo
-echo "[OK] "$ROOTFSNAME" mounts ready"
-echo "[INFO] Entering "$ROOTFSNAME"..."
+echo "[OK] $ROOTFSNAME mounts ready"
+echo "[INFO] Entering $ROOTFSNAME..."
 echo
 
 exec "$BB" chroot "$ROOTFSPATH" /bin/bash -l
