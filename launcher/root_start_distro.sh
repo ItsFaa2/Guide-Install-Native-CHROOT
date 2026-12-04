@@ -125,8 +125,8 @@ export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 # ============================================================
 
 echo
-echo "[OK] $ROOTFSNAME mounts ready"
-echo "[INFO] Entering $ROOTFSNAME..."
+echo "[OK] "$ROOTFSNAME" mounts ready"
+echo "[INFO] Entering "$ROOTFSNAME"..."
 echo
 
 exec "$BB" chroot "$ROOTFSPATH" /bin/bash -l
