@@ -1,3 +1,10 @@
+<p align="right">
+  <strong>ID</strong> |
+  <a href="README_EN.md">EN</a>
+</p>
+
+# Panduan Instalasi Native Linux CHROOT di Android
+
 # Panduan Instalasi Native Linux CHROOT di Android
 
 Panduan ini menjelaskan cara memasang dan menjalankan lingkungan Linux CHROOT secara native di Android menggunakan akses root.
