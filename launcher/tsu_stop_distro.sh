@@ -1,5 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+ROOTFSNAME="rootfs-name"
 ROOTFSPATH="/data/data/com.termux/files/home/{rootfs}"
 BB="/data/data/com.termux/files/usr/bin/busybox"
 
@@ -42,7 +43,7 @@ unmount_path "$ROOTFSPATH/sys"
 unmount_path "$ROOTFSPATH/dev"
 
 echo
-echo "=== Remaining $ROOTFSPATH mounts ==="
+echo "=== Remaining "$ROOTFSNAME" mounts ==="
 
 grep -F "$ROOTFSPATH/" /proc/mounts || {
     echo "[OK] No remaining mounts"
