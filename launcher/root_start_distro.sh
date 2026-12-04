@@ -6,7 +6,7 @@ set -e
 # CONFIGURATION
 # ============================================================
 
-DEBIANPATH="rootfs-path"
+ROOTFSPATH="rootfs-path"
 
 SU="superuser-path"
 BB="busybox-path"
@@ -25,8 +25,8 @@ BB="busybox-path"
     exit 1
 }
 
-[ -x "$DEBIANPATH/bin/bash" ] || {
-    echo "[ERROR] Debian rootfs not found: $DEBIANPATH"
+[ -x "$ROOTFSPATH/bin/bash" ] || {
+    echo "[ERROR] Debian rootfs not found: $ROOTFSPATH"
     exit 1
 }
 
@@ -76,37 +76,37 @@ mount_checked() {
 echo "[INFO] Preparing Debian Trixie..."
 
 mkdir -p \
-    "$DEBIANPATH/dev" \
-    "$DEBIANPATH/sys" \
-    "$DEBIANPATH/proc" \
-    "$DEBIANPATH/sdcard"
+    "$ROOTFSPATH/dev" \
+    "$ROOTFSPATH/sys" \
+    "$ROOTFSPATH/proc" \
+    "$ROOTFSPATH/sdcard"
 
 # Bind Android /dev first
-mount_checked "$DEBIANPATH/dev" \
-    --bind /dev "$DEBIANPATH/dev"
+mount_checked "$ROOTFSPATH/dev" \
+    --bind /dev "$ROOTFSPATH/dev"
 
 # Create mountpoints after /dev bind
 mkdir -p \
-    "$DEBIANPATH/dev/pts" \
-    "$DEBIANPATH/dev/shm"
+    "$ROOTFSPATH/dev/pts" \
+    "$ROOTFSPATH/dev/shm"
 
 # System mounts
-mount_checked "$DEBIANPATH/sys" \
-    -t sysfs sysfs "$DEBIANPATH/sys"
+mount_checked "$ROOTFSPATH/sys" \
+    -t sysfs sysfs "$ROOTFSPATH/sys"
 
-mount_checked "$DEBIANPATH/proc" \
-    -t proc proc "$DEBIANPATH/proc"
+mount_checked "$ROOTFSPATH/proc" \
+    -t proc proc "$ROOTFSPATH/proc"
 
-mount_checked "$DEBIANPATH/dev/pts" \
-    -t devpts devpts "$DEBIANPATH/dev/pts"
+mount_checked "$ROOTFSPATH/dev/pts" \
+    -t devpts devpts "$ROOTFSPATH/dev/pts"
 
-mount_checked "$DEBIANPATH/dev/shm" \
-    -t tmpfs tmpfs "$DEBIANPATH/dev/shm"
+mount_checked "$ROOTFSPATH/dev/shm" \
+    -t tmpfs tmpfs "$ROOTFSPATH/dev/shm"
 
 # Shared storage
 if [ -d /sdcard ]; then
-    mount_checked "$DEBIANPATH/sdcard" \
-        --bind /sdcard "$DEBIANPATH/sdcard"
+    mount_checked "$ROOTFSPATH/sdcard" \
+        --bind /sdcard "$ROOTFSPATH/sdcard"
 fi
 
 # ============================================================
@@ -128,4 +128,4 @@ echo "[OK] Debian Trixie mounts ready"
 echo "[INFO] Entering Debian Trixie..."
 echo
 
-exec "$BB" chroot "$DEBIANPATH" /bin/bash -l
+exec "$BB" chroot "$ROOTFSPATH" /bin/bash -l
