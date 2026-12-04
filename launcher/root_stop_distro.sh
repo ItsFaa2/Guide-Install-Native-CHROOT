@@ -1,5 +1,6 @@
 #!/system/bin/sh
 
+ROOTFSNAME="rootfs-name"
 ROOTFSPATH="rootfs-path"
 
 SU="superuser-path"
@@ -67,7 +68,7 @@ unmount_path "$ROOTFSPATH/sys"
 unmount_path "$ROOTFSPATH/dev"
 
 echo
-echo "=== Remaining $ROOTFSPATH mounts ==="
+echo "=== Remaining $ROOTFSNAME mounts ==="
 
 "$BB" grep -F "$ROOTFSPATH/" /proc/mounts || {
     echo "[OK] No remaining mounts"
