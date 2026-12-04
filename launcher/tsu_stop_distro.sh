@@ -10,11 +10,11 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 if [ ! -d "$ROOTFSPATH" ]; then
-    echo "[ERROR] Debian rootfs not found: $ROOTFSPATH"
+    echo "[ERROR] $ROOTFSNAME rootfs not found: $ROOTFSPATH"
     exit 1
 fi
 
-echo "[INFO] Unmounting Debian Trixie..."
+echo "[INFO] Unmounting $ROOTFSNAME..."
 
 unmount_path() {
     TARGET="$1"
@@ -43,7 +43,7 @@ unmount_path "$ROOTFSPATH/sys"
 unmount_path "$ROOTFSPATH/dev"
 
 echo
-echo "=== Remaining "$ROOTFSNAME" mounts ==="
+echo "=== Remaining $ROOTFSNAME mounts ==="
 
 grep -F "$ROOTFSPATH/" /proc/mounts || {
     echo "[OK] No remaining mounts"
